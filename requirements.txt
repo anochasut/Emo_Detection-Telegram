@@ -1,0 +1,56 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# telegram-emotion-bot — Python dependencies
+# ─────────────────────────────────────────────────────────────────────────────
+# Install order matters for torch — read the GPU note below first.
+#
+# Quick install (CPU-only):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements.txt
+#
+# GPU install (CUDA 12.x):
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+#   pip install -r requirements.txt
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Telegram Bot Framework ────────────────────────────────────────────────────
+# v20 is the async (asyncio-native) rewrite.  Do NOT use v13 — incompatible API.
+# [job-queue] pulls in APScheduler, recommended by python-telegram-bot for
+# background task scheduling (used by some webhook setups).
+python-telegram-bot[job-queue]==20.*
+
+# ── Automatic Speech Recognition ─────────────────────────────────────────────
+# Official OpenAI Whisper package — local inference, no API calls made.
+# Requires ffmpeg on the system PATH (see README for install instructions).
+openai-whisper>=20231117
+
+# ── Prosodic Feature Extraction ───────────────────────────────────────────────
+# openSMILE Python bindings with the ComParE_2016 feature set.
+# Bundles the openSMILE binary internally; no separate system install needed.
+opensmile>=2.5.0
+
+# ── Speech-rate estimation ────────────────────────────────────────────────────
+# librosa is used in prosody.py for onset detection (syllable-rate proxy).
+librosa>=0.10.0
+
+# ── Audio conversion ──────────────────────────────────────────────────────────
+# pydub converts OGG/Opus Telegram voice messages to 16 kHz mono WAV before
+# passing them to Whisper.  Requires ffmpeg on the system PATH at runtime.
+pydub>=0.25.1
+
+# ── LLM — Anthropic Claude ───────────────────────────────────────────────────
+# AsyncAnthropic client is included in this package.
+anthropic>=0.30.0
+
+# ── Environment / configuration ───────────────────────────────────────────────
+# Loads .env files into os.environ at import time.
+python-dotenv>=1.0.0
+
+# ── Numeric computing ─────────────────────────────────────────────────────────
+# Required by Whisper, openSMILE, and librosa.
+numpy>=1.24.0
+
+# ── Deep learning runtime ─────────────────────────────────────────────────────
+# Required by Whisper for model inference.
+# Install the CPU-only wheel first (see header above) to avoid downloading
+# the full CUDA build (~2 GB) unnecessarily.
+torch>=2.0.0
